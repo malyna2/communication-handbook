@@ -83,7 +83,7 @@ def with_readtime(md, skip):
         label = ("%d год" % h) + (" %d хв" % m if m else "")
     else:
         label = "%d хв" % mins
-    rt = "_⏱️ Орієнтовний час читання: ~%s · %d слів (без урахування вправ)_" % (label, total)
+    rt = "_⏱️ Орієнтовний час читання: ~%s · %d слів (навчальний темп)_" % (label, total)
     out = []
     for ln in lines:
         out.append(ln)
