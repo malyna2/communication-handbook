@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="uk" data-theme="auto">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Хендбук спілкування</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <!-- Top bar -->
+  <header id="topbar">
+    <button id="menuBtn" class="icon-btn" aria-label="Показати або приховати навігацію" title="Показати або приховати навігацію">☰</button>
+    <div class="brand" id="brandHome">Хендбук спілкування</div>
+    <div class="search-wrap">
+      <input id="search" type="search" placeholder="Шукати в модулях…" aria-label="Шукати в модулях…" autocomplete="off" spellcheck="false">
+      <div id="searchResults" class="search-results" hidden></div>
+    </div>
+    <div class="top-actions">
+      <button id="outlineBtn" class="icon-btn" aria-label="На цій сторінці" title="На цій сторінці" aria-expanded="false" aria-controls="outline" hidden>§</button>
+      <!-- Reading settings: theme, text size and font. Labels are localized by app.js. -->
+      <div class="reader-wrap">
+        <button id="readerBtn" class="icon-btn" title="Reading settings" aria-label="Reading settings"
+                aria-expanded="false" aria-controls="readerPanel">Aa</button>
+        <div id="readerPanel" class="reader-panel" role="group" aria-label="Reading settings" hidden>
+          <div class="rp-row">
+            <div class="rp-lbl" id="rpThemeLbl">Theme</div>
+            <div class="seg" role="group" aria-labelledby="rpThemeLbl">
+              <button type="button" id="theme-auto" aria-pressed="false">Auto</button>
+              <button type="button" id="theme-light" aria-pressed="false">Light</button>
+              <button type="button" id="theme-paper" aria-pressed="false">Paper</button>
+              <button type="button" id="theme-dark" aria-pressed="false">Dark</button>
+            </div>
+            <p class="rp-hint" id="rpThemeHint">Light and Paper suit a lit room; Dark suits a dim room at night. Auto follows your device.</p>
+          </div>
+          <div class="rp-row">
+            <div class="rp-lbl" id="rpSizeLbl">Text size</div>
+            <div class="stepper" role="group" aria-labelledby="rpSizeLbl">
+              <button type="button" id="sizeDown" title="Smaller text" aria-label="Smaller text">A−</button>
+              <output id="sizeValue" aria-live="polite">100%</output>
+              <button type="button" id="sizeUp" title="Larger text" aria-label="Larger text">A+</button>
+            </div>
+          </div>
+          <div class="rp-row">
+            <div class="rp-lbl" id="rpFontLbl">Font</div>
+            <div class="seg" role="group" aria-labelledby="rpFontLbl">
+              <button type="button" id="font-sans" aria-pressed="false" title="Segoe UI · San Francisco · Roboto">Sans</button>
+              <button type="button" id="font-wide" aria-pressed="false" title="Verdana">Wide</button>
+              <button type="button" id="font-serif" aria-pressed="false" title="Georgia">Serif</button>
+            </div>
+          </div>
+          <!-- Cross-device sync. Hidden unless sync-config.js names a Supabase project. -->
+          <div class="rp-row" id="syncRow" hidden>
+            <div class="rp-lbl" id="syncLbl">Sync progress between devices</div>
+            <div id="syncOff">
+              <div class="sync-join">
+                <input id="syncInput" type="text" placeholder="Nickname" aria-label="Nickname" maxlength="32" autocomplete="off" spellcheck="false" autocapitalize="none">
+                <button type="button" id="syncJoin" class="sync-btn">Connect</button>
+              </div>
+            </div>
+            <div id="syncConfirm" hidden>
+              <p class="rp-hint" id="syncConfirmText"></p>
+              <div class="seg">
+                <button type="button" id="syncCreate">Create</button>
+                <button type="button" id="syncCancel">Cancel</button>
+              </div>
+            </div>
+            <div id="syncOn" hidden>
+              <div class="sync-join"><span id="syncNickText"></span></div>
+              <div class="seg">
+                <button type="button" id="syncNow">Sync now</button>
+                <button type="button" id="syncStop">Turn off</button>
+              </div>
+            </div>
+            <p class="rp-hint" id="syncStatus" aria-live="polite"></p>
+            <p class="rp-hint" id="syncHint">Enter a nickname. The same nickname on another device syncs the same progress. There is no password, so anyone who types it sees your progress.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+    <!-- Sidebar navigation -->
+  <nav id="sidebar" aria-label="Зміст">
+    <div id="nav"></div>
+  </nav>
+  <!-- In-chapter section outline. A fixed right rail on wide screens; a right-hand drawer
+       (the § button, or a right-to-left swipe) once the rail no longer fits. -->
+  <div id="outline" role="navigation" aria-label="On this page"></div>
+  <div id="scrim"></div>
+
+  <!-- Main content -->
+  <main id="main">
+    <div id="reading-progress"></div>
+    <article id="content"></article>
+    <!-- Bookmark: a red arrow in the left margin; app.js positions it on a line of the chapter. -->
+    <button id="bookmark" type="button" hidden aria-label="Bookmark" title="Bookmark">
+      <svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true"><path d="M1 5.2h8V1.6L15 8l-6 6.4v-3.6H1z"/></svg>
+    </button>
+    <nav id="pager" class="pager"></nav>
+    <footer id="footer">
+      <p id="footerText">Самодостатній хендбук · працює офлайн.</p>
+    </footer>
+  </main>
+</div>
+
+<!-- "What's New" release popup — shown once per release (tracked in localStorage) -->
+<div id="wnModal" class="modal" hidden>
+  <div class="modal-card wn-card">
+    <h3>🆕 <span id="wnTitle">Що нового</span> — <span id="wnDate"></span></h3>
+    <div id="wnBody" class="wn-body"></div>
+    <div class="modal-actions">
+      <button id="wnOpen" class="btn ghost">Відкрити сторінку «Що нового»</button>
+      <button id="wnClose" class="btn">Зрозуміло</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast" class="toast" hidden></div>
+
+<script src="content.js"></script>
+<script src="sync-config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
