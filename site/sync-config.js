@@ -1,8 +1,8 @@
-/* Cross-device progress sync. Both fields are empty, so the feature is off and the Aa panel shows
-   no sync row. To switch it on, create a Supabase project, apply a schema like the one in
-   github.com/malyna2/dotnet-handbook/blob/main/supabase/schema.sql, and fill in the Project URL
-   and the *public* publishable key. Never put a service_role key here. */
+/* Cross-device progress sync. Leave both empty to switch the feature off (the Aa panel then
+   shows no sync row). Fill in the Project URL and the *public* publishable key from
+   Supabase → Project Settings → API; both are safe to commit as long as supabase/schema.sql
+   has been applied (it locks the table down). Never put a service_role key here. */
 window.SYNC_CONFIG = {
-  url: "",
-  anonKey: ""
+  url: "https://fhzqgofbwdhqlilblxqw.supabase.co",
+  anonKey: "sb_publishable_UPr1tfPC_kyqEA-yYXfvAQ_ILEUHp0p"
 };

@@ -10,6 +10,10 @@ A Ukrainian course on communication and public speaking for a very withdrawn beg
 - Renaming a module changes its slug: add the old slug to `pages/_aliases.json`.
 - After any edit run `python3 build_site.py`, `python3 verify/check_links.py` and `node --test verify/site/*.test.cjs`, and commit the regenerated `main.md` and `site/content.js` with the source.
 
+## Progress sync (Supabase)
+
+- Supabase project `communication-handbook-sync` (ref `fhzqgofbwdhqlilblxqw`, eu-central-1); config in `site/sync-config.js` (public URL + publishable key, never `service_role`); schema in `supabase/schema.sql`; `.github/workflows/supabase-keepalive.yml` pings it every 3 days so the free project does not pause. A schema change needs a migration on the live project.
+
 ## Module format (enforced by `verify/site/content.test.cjs`)
 
 `## Навіщо це потрібно` · `## Теорія` (1–2 screens) · `## Типові помилки` · `## Вправи` (three levels, real people, rising difficulty) · `## Критерій виконання` (countable, written down) · `## Джерела`.
